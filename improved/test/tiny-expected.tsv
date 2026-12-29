@@ -1,0 +1,10 @@
+scenario	override	n_answered	n_minimal_or_none	share_percent	out_of_10	how computed by hand
+default	none	8	5	62.500000	6	global rows r1-r7,r10-r12; answered all but r5 (both don't know) and r7 (blank); low: r2 r3 r6 r10 r11
+include_china	survey=include_china	10	5	50.000000	5	adds r8 r9, both above minimal
+complete_only	sample_filter=complete_only	7	4	57.142857	6	drops r2 (low) and r7
+one_per_org	unit=one_per_org	6	4	66.666667	7	drops r2 (second of o1, low) and r12 (second of o5, moderate)
+all_in_sample	response_base=all_in_sample	8	5	50.000000	5	denominator 10: r5 and r7 added
+weighted	weights=weighted	8	5	78.260870	8	low weights 2+1+3+1+2=9 over answered weights 11.5
+past_and_future	items=past_and_future	9	3	33.333333	3	r5 now answered (future 2); r2 r10 r11 lifted by future answers; low r3 r5 r6
+cost_only	combine=cost_only	7	5	71.428571	7	r10 cost is don't know; r4 cost minimal; low r2 r3 r4 r6 r11
+revenue_only	combine=revenue_only	7	5	71.428571	7	r3 revenue blank; r1 revenue minimal; low r1 r2 r6 r10 r11

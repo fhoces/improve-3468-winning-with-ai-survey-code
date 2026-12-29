@@ -1,0 +1,31 @@
+Frozen note, study 3468, "Winning With AI" (Ransbotham, Khodabandeh, Fehling, LaFountain and Kiron, MIT Sloan Management Review and BCG, October 2019, reprint 61180)
+Written before any run. Clock (command date, as printed): Tue Dec 29 02:10:29 PST 2026
+
+Version read: the PDF of the report (27 pages, sha256 cc9f58abe3659ce82db493c2f1b4b08f85b7b4a7970bef00a831f95c01802b42) and the web edition of 15 October 2019. Pages below are the printed page numbers of the PDF.
+
+Main number: "Seven out of 10 companies surveyed report minimal or no impact from AI so far." Executive summary, printed page 1 (PDF page 4). Target: 7 out of 10 (70 percent), printed as a count out of 10.
+Route: 3 (key data private, code of ours from the report). The survey answers are not published. The code has never run on them, so the target is never computed. Made-up files never count toward a match. Expected level: 4, mark "our code, never run on the authors' data".
+Match rule (for a future run on the real answers): within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. Here the printed number is a count out of 10, so the share must also round to 7 out of 10.
+
+Gate (is the step that makes the number described?): yes, in part. About the Research, printed page 3: "Business impact was assessed by the degree to which survey respondents reported and predicted realizing business value from AI in the form of cost reduction and/or revenue generation." Figure 4, page 8, names the items "Past cost impact", "Past revenue impact", "Future cost impact expected", "Future revenue impact expected". Figure 8, page 12, splits respondents into "No impact" and "Impact". The step is a share of respondents whose reported impact so far is at most minimal. What is unprinted: the answer scale of the impact items and which answers count as minimal, the response base, the unit, exclusions and weights. These are unprinted parameters of a stated step (precedents 1892, 3485 and row 2466 of the same series), not an undefined measure (64, 4640). Every one is a named switch.
+
+Inputs: one respondent file (private, not obtained). Made-up stand-in: test/make_fake.py writes inputs/respondents.csv (2,555 global rows plus 300 rows of the separate China survey, page 5), seed fixed.
+Assumed layout of the file (no column name is printed; all mapped in code/settings.json): resp_id, org_id, survey (global or china), status (complete or partial), maturity (four groups of page 3), past_cost_impact, past_revenue_impact, future_cost_impact, future_revenue_impact (answer codes), weight.
+
+Choices left open by the report, option chosen first and why (run in this order; other options only as diagnostics on made-up files):
+1. answer_scale: assumed 5 codes 1 none, 2 minimal, 3 moderate, 4 significant, 5 very significant, plus 9 don't know. No scale is printed (pages 1, 3, 8). The words "minimal or no impact" (page 1) are the only hint; the scale is a switch.
+2. minimal_or_none: codes for none and minimal. Page 1 wording.
+3. items: past cost and past revenue only ("so far", page 1; "Past cost impact" and "Past revenue impact", Figure 4, page 8). Option: past and future (page 3 says "reported and predicted"), diagnostic only.
+4. combine: a company has more than minimal impact if either item is above minimal ("cost reduction and/or revenue generation", page 3), so minimal or none = the larger of the two items is at most minimal. Options: cost_only, revenue_only.
+5. one item blank or don't know, the other answered: use the answered one. Both without an answer: no answer.
+6. response_base: answered (respondents with at least one answered item). Option: all_in_sample (no answer counts in the denominator). Page 1 says "companies surveyed"; no base printed.
+7. survey: global only. The 2,555 are the global survey (page 3); the 300 Chinese executives were a separate survey compared apart (page 5). Option: include_china.
+8. sample_filter: all records. No screen is named (page 3). Option: complete_only.
+9. unit: respondent. Figures print "Percentage of respondents" (Figure 3, page 7); page 1 says companies. Option: one_per_org (first record of each organization in file order).
+10. weights: none. No weighting is stated anywhere. Option: weighted (weight column).
+11. rounding: the share in percent, and the count out of 10 rounded half up (page 1 prints "Seven out of 10").
+
+Tests that must fail (planted errors, each must make the tiny hand-computed case fail): (a) China survey kept under survey=global_only (wrong filter); (b) combine by the smaller item instead of the larger (wrong aggregation: "and" for "and/or"); (c) weights applied under weights=none or ignored under weighted (wrong weight); (d) one record per organization keyed on resp_id instead of org_id (wrong key); (e) don't know counted as no impact (wrong answer code).
+Other checks: tiny file with every expected share computed by hand in test/tiny-expected.tsv; a second, separate implementation in test/ on the made-up file under every switch combination; a missing input or column stops with a clear message; a run from a clean copy in mktemp -d gives the same files.
+What I had seen of the result before writing this: the printed sentence of page 1 and the other shares of the report (65 percent not yet seeing value, page 9). No run of any code. No result exists, nor can one: the answers are private.
+Starting point: our earlier public code for the 2017 report of the same series, https://github.com/fhoces/improve-2466-reshaping-business-ai-survey-code (structure of settings, reader and tests reused, the step rewritten).

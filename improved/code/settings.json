@@ -1,0 +1,73 @@
+{
+  "_note": "Every open choice of the build, with its place in the report (Ransbotham, Khodabandeh, Fehling, LaFountain and Kiron 2019, Winning With AI, MIT Sloan Management Review and BCG). Printed page numbers. Change a value here, never in the code.",
+  "input_file": "respondents.csv",
+  "columns": {
+    "_place": "The real file is not public and its column names are not known: map them here.",
+    "id": "resp_id",
+    "org": "org_id",
+    "survey": "survey",
+    "status": "status",
+    "past_cost": "past_cost_impact",
+    "past_revenue": "past_revenue_impact",
+    "future_cost": "future_cost_impact",
+    "future_revenue": "future_revenue_impact",
+    "weight": "weight"
+  },
+  "complete_value": "complete",
+  "global_value": "global",
+  "answer_scale": {
+    "_place": "Not printed anywhere in the report (pages 1, 3, 8). Assumed five-point scale; the words 'minimal or no impact' (page 1) are the only hint. Codes outside this map and blanks count as no answer.",
+    "1": "none",
+    "2": "minimal",
+    "3": "moderate",
+    "4": "significant",
+    "5": "very_significant"
+  },
+  "no_answer_codes": {
+    "_place": "Not printed. Don't know (code 9) is no answer, not no impact.",
+    "codes": ["9"]
+  },
+  "minimal_or_none": {
+    "value": ["none", "minimal"],
+    "place": "Executive summary, page 1: 'minimal or no impact from AI so far'."
+  },
+  "items": {
+    "value": "past",
+    "options": "past | past_and_future",
+    "place": "Page 1 'so far'; Figure 4, page 8 names 'Past cost impact' and 'Past revenue impact'. Page 3 says impact was 'reported and predicted' (option past_and_future)."
+  },
+  "combine": {
+    "value": "either",
+    "options": "either (larger item decides) | cost_only | revenue_only",
+    "place": "About the Research, page 3: value 'in the form of cost reduction and/or revenue generation'."
+  },
+  "response_base": {
+    "value": "answered",
+    "options": "answered | all_in_sample",
+    "place": "Page 1 'companies surveyed'; no base printed. answered = at least one impact item with an answer on the scale."
+  },
+  "survey": {
+    "value": "global_only",
+    "options": "global_only | include_china",
+    "place": "About the Research, page 3: 2,555 respondents of the global survey; page 5: 300 Chinese executives surveyed separately and compared apart."
+  },
+  "sample_filter": {
+    "value": "all",
+    "options": "all | complete_only",
+    "place": "About the Research, page 3: no screen or exclusion is named."
+  },
+  "unit": {
+    "value": "respondent",
+    "options": "respondent | one_per_org",
+    "place": "Figure 3, page 7 prints 'Percentage of respondents'; page 1 speaks of companies. one_per_org keeps the first record of each organization in file order."
+  },
+  "weights": {
+    "value": "none",
+    "options": "none | weighted (uses columns.weight)",
+    "place": "No weighting is stated anywhere in the report."
+  },
+  "rounding": {
+    "value": "out_of_10_half_up",
+    "place": "Page 1 prints 'Seven out of 10'."
+  }
+}

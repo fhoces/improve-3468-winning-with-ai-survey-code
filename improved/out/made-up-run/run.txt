@@ -1,0 +1,10 @@
+input: respondents.csv
+items: past
+combine: either
+response_base: answered
+survey: global_only
+sample_filter: all
+unit: respondent
+weights: none
+records read 2855; after survey 2555; after filter 2555; after unit 2555; answered 2522
+minimal or no impact so far: 50.832672 percent, 5 out of 10

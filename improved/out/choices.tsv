@@ -1,0 +1,16 @@
+choice	default	options	place in the report
+answer_scale	1 none, 2 minimal, 3 moderate, 4 significant, 5 very significant; 9 don't know; other codes and blanks are no answer	any map	not printed anywhere (pages 1, 3, 8); the words "minimal or no impact" on page 1 are the only hint
+minimal_or_none	none and minimal	any set of answers	executive summary, page 1: "minimal or no impact from AI so far"
+items	past cost and past revenue	past | past_and_future	page 1 "so far"; Figure 4, page 8: "Past cost impact", "Past revenue impact"; About the Research, page 3: "reported and predicted"
+combine	either item above minimal counts as impact (the larger item decides)	either | cost_only | revenue_only	About the Research, page 3: value "in the form of cost reduction and/or revenue generation"
+one item without an answer	the answered item decides; both without an answer = no answer	none	not stated
+response_base	answered (at least one impact item answered)	answered | all_in_sample (a respondent with no answered item stays in the base and is not counted as minimal or no impact)	page 1 "companies surveyed"; no base printed
+respondents with no answered item (reading not built as a switch)	left out of the base (default) or kept outside the numerator (all_in_sample)	counted as minimal or no impact, as companies without any AI investment might be: diagnostic only, not in the code	page 1: "Among the 90% of companies that have made at least some investment in AI"; whether the other 10% were asked the impact items is not printed. Added by the second check
+which question the share rests on	the past cost and past revenue impact items	none in the code	our reading: page 9 prints another whole-population share, "65% are not yet seeing value", so the report uses more than one impact measure; page 3 and Figure 4 tie impact to cost and revenue items. Added by the second check
+survey	global survey only	global_only | include_china	About the Research, page 3: 2,555 respondents of the global survey; page 5: 300 Chinese executives surveyed separately and compared apart
+sample_filter	all records	all | complete_only	About the Research, page 3: no screen or exclusion named
+unit	respondent	respondent | one_per_org	Figure 3, page 7: "Percentage of respondents"; page 1 speaks of companies
+weights	none	none | weighted	no weighting stated anywhere
+rounding	share in percent, and a count out of 10 rounded half up	none	page 1 prints "Seven out of 10"
+order of steps	survey, then completion filter, then one record per organization (first in file order, a blank organization id is its own organization), then the response base	none	not stated; under one_per_org a respondent without an answer still stands for the organization
+column names	resp_id, org_id, survey, status, past_cost_impact, past_revenue_impact, future_cost_impact, future_revenue_impact, weight	any map	not known; mapped in settings.json
