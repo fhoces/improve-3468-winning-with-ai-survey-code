@@ -5,8 +5,8 @@
 | Study | Winning With AI: Pioneers Combine Strategy, Organizational Behavior, and Technology |
 | Authors | Sam Ransbotham, Shervin Khodabandeh, Ronny Fehling, Burt LaFountain and David Kiron, 2019 |
 | Version used | October 2019 research report (reprint 61180), MIT Sloan Management Review and Boston Consulting Group, PDF linked from https://sloanreview.mit.edu/projects/winning-with-ai/ (27 pages) |
-| Census score before | 3 of 7: method described (a survey stated as the one step, with the sample, the answer categories and the exclusions unprinted); survey answers not published |
-| Census score after | 4 of 7: code for the chain to the main result, written from the report; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described (a survey stated as the one step, with the sample, the answer categories and the exclusions unprinted); survey answers not published |
+| Census score after | 3 of 6: code for the chain to the main result, written from the report; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.45 dollars at API list prices: 1.79 for the searches, the code and its checks and 1.66 for the second check and this repository |
